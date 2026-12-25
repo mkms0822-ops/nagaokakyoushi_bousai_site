@@ -4,8 +4,9 @@
    - 動画・音声・字幕と、範囲指定(Range)のリクエストには関与しない
      (動画は少しずつ分けて読み込むため、途中の断片をキャッシュすると再生が止まる)
    - キャッシュ名を変えると、古いキャッシュは自動で削除される */
-const CACHE_NAME = 'dwa-bousai-2026-11-12-01';
-const PRECACHE = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'dwa-bousai-2026-12-25-90';
+const PRECACHE = ['./', './index.html', './manifest.json',
+  './tokusetsu/', './tokusetsu/tokusetsu.css', './tokusetsu/tokusetsu.js', './tokusetsu/data.json'];
 const MEDIA_RE = /\.(mp4|m4v|mov|webm|ogv|mp3|m4a|aac|wav|ogg|vtt|srt)$/i;
 
 self.addEventListener('install', (e) => {
@@ -78,6 +79,20 @@ self.addEventListener('fetch', (e) => {
           + '通信できないため、このページを表示できません。<br>電波の届く場所で、もう一度開いてください。</p>',
           { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
         );
+      }
+    })());
+    return;
+  }
+
+  /* 災害特設ページのデータは、必ず最新を先に見る */
+  if (url.pathname.endsWith('/tokusetsu/data.json')) {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        e.waitUntil(putCache(req, res.clone()));
+        return res;
+      } catch (err) {
+        return (await caches.match(req)) || new Response('', { status: 504 });
       }
     })());
     return;

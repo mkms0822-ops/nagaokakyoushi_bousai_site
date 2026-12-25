@@ -582,6 +582,10 @@
     </div>
   </div>
 
+  <!-- 災害特設ページの帯：開設中だけ自動で出る（tokusetsu/data.json） -->
+  <div id="dwa-tokusetsu"></div>
+  <script src="tokusetsu/tokusetsu.js" defer></script>
+
   <main>
     <div class="hero">
       <div class="hero-stage" id="heroStage">
@@ -691,6 +695,7 @@
 
       <div class="grp">防災ツール</div>
       <button type="button" class="mi emg" onclick="closeMenuThenSOS()"><span class="ic">🆘</span><span>SOSビーコン<span class="sub">助けを求める信号を発信</span></span></button>
+      <a class="mi" href="tokusetsu/"><span class="ic">📢</span><span>災害特設ページ<span class="sub">大きな災害のときに情報をまとめて掲載</span></span></a>
       <a class="mi" href="map.html"><span class="ic">🗺️</span><span>防災マップ<span class="sub">避難所・危険箇所・病院・備蓄</span></span></a>
       <a class="mi" href="near.html"><span class="ic">📍</span><span>近くを探す<span class="sub">現在地の近くの避難所</span></span></a>
       <a class="mi" href="Manual.html"><span class="ic">📖</span><span>緊急対応マニュアル<span class="sub">いざというときの手順</span></span></a>
